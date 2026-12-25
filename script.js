@@ -31,7 +31,7 @@ function node(tag, cls, text) {
 
 async function loadContent() {
     try {
-        const res = await fetch('./events.json');
+        const res = await fetch('./events.json?v=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw Error('Unable to load updates');
         const data = await res.json();
 
