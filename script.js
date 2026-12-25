@@ -34,6 +34,32 @@ async function loadContent() {
         const res = await fetch('./events.json?v=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw Error('Unable to load updates');
         const data = await res.json();
+        if (data.logo) {
+    const hero = document.querySelector('.hero-visual');
+
+    if (hero) {
+        const image = document.createElement('img');
+        image.alt = 'Yogini Yodheya official logo';
+
+        Object.assign(image.style, {
+            width: '100%',
+            height: '100%',
+            objectFit: 'contain',
+            padding: '24px'
+        });
+
+        image.onload = () => {
+            hero.replaceChildren(image);
+            hero.style.background = '#fffaf7';
+            hero.setAttribute(
+                'aria-label',
+                'Yogini Yodheya official logo'
+            );
+        };
+
+        image.src = data.logo;
+    }
+}
 
         if (typeof data.contactEmail === 'string' &&
             data.contactEmail.length <= 254 &&
